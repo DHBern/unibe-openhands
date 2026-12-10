@@ -1,0 +1,32 @@
+{
+  "skills": [
+    {
+      "name": "email-antworten",
+      "description": "Entwirft Antworten auf E-Mails – aus eingefügtem Text oder einer .eml-Datei –, auf Deutsch, Englisch oder Französisch, im Ton der Absenderin oder des Absenders. Prüft bei Terminanfragen die eigenen Frei/Belegt-Zeiten aus dem Outlook-Kalender (nur belegt/frei, keine Termininhalte) und schlägt passende Zeiten vor. Verwenden, sobald jemand eine Mail beantworten, eine Antwort formulieren, auf eine Anfrage reagieren, absagen, zusagen oder Terminvorschläge machen will. Versendet nie selbst.",
+      "version": "2026-12-10",
+      "zip": "email-antworten.zip",
+      "sha256": "3e9e8b979064948e0415fa39540411c405a24826bee09188b0004b01ea731d3a",
+      "size": 10872
+    },
+    {
+      "name": "unibe-ci",
+      "description": "Erstellt Word-Dokumente (.docx) im Corporate Design der Universität Bern – Briefe und Berichte mit UniBE-Logo, Absender- und Empfängerblock, UB-Formatvorlagen (Arial 10 pt) und Fusszeile. Verwenden, sobald ein Brief, Antrag, Bericht, Gesuch, eine Stellungnahme oder ein anderes Word-Dokument für die Universität Bern, ein Institut, das Walter Benjamin Kolleg oder die Digital Humanities entstehen soll, oder wenn nach \"UniBE-Vorlage\", \"CI der Uni Bern\" oder \"Corporate Design\" gefragt wird. Liefert auch Farben und Logos für andere Formate.",
+      "version": "2026-12-10",
+      "zip": "unibe-ci.zip",
+      "sha256": "4d401fef209e0ce3d56dbe8bf90ce73f80242adec185f4302a7e431a0d2c63e7",
+      "size": 109997
+    }
+  ],
+  "programs": [
+    {
+      "name": "live-notes",
+      "kind": "Programm",
+      "description": "Nimmt Sitzungen und Gespräche am Mac auf, lässt das Gesprochene auf GPUStack der Universität Bern erkennen (Deutsch, Englisch, Französisch) und schlägt laufend Notizen, ein Protokoll und Todos vor. Eigenes Fenster; gespeichert wird nur auf dem Mac.",
+      "version": "0.1.0",
+      "platform": "macOS 13 oder neuer (Apple Silicon und Intel)",
+      "zip": "../addons/live-notes-0.1.0.zip",
+      "sha256": "7b10e48e7ee348bd631b6036a45889b6c4d016915e6c6596132dace634d6a34b",
+      "size": 2710081
+    }
+  ]
+}

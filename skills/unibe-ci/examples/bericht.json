@@ -1,0 +1,17 @@
+{
+  "vorlage": "bericht",
+  "titel": "Jahresbericht 2026",
+  "untertitel": "Digital Humanities, Universität Bern",
+  "einheit_oben": "Walter Benjamin Kolleg",
+  "einheit": "Digital Humanities",
+  "absender_adresse": ["Digital Humanities", "Mittelstrasse 43", "3012 Bern", "Schweiz"],
+  "kontakt": ["dh@unibe.ch", "www.dh.unibe.ch"],
+  "text": [
+    {"titel1": "1 Überblick"},
+    "Ein Absatz Grundtext in Arial 10 pt.",
+    {"titel2": "1.1 Kennzahlen"},
+    {"tabelle": [["Bereich", "2025", "2026"], ["Projekte", "12", "15"], ["Publikationen", "30", "34"]]},
+    {"titel1": "2 Ausblick"},
+    {"liste": ["Punkt eins", "Punkt zwei"]}
+  ]
+}

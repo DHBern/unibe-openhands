@@ -1,0 +1,7 @@
+{
+  "name": "live-notes",
+  "version": "0.1.0",
+  "zip": "live-notes-0.1.0.zip",
+  "platform": "macOS 13 oder neuer (Apple Silicon und Intel)",
+  "description": "Nimmt Sitzungen und Gespräche am Mac auf, lässt das Gesprochene auf GPUStack der Universität Bern erkennen (Deutsch, Englisch, Französisch) und schlägt laufend Notizen, ein Protokoll und Todos vor. Eigenes Fenster; gespeichert wird nur auf dem Mac."
+}

@@ -1,0 +1,23 @@
+{
+  "vorlage": "brief",
+  "absenderzeile": "Digital Humanities, Mittelstrasse 43, 3012 Bern, Schweiz",
+  "empfaenger": ["Universität Bern", "Vizerektorat Lehre", "Hochschulstrasse 6", "3012 Bern"],
+  "einheit_oben": "Walter Benjamin Kolleg",
+  "einheit": "Digital Humanities",
+  "absender_adresse": ["Digital Humanities", "Mittelstrasse 43", "3012 Bern", "Schweiz"],
+  "kontakt": ["Telefon +41 31 684 00 00", "dh@unibe.ch", "www.dh.unibe.ch"],
+  "datum": "Bern, 15.10.2026",
+  "betreff": "Beispielbrief mit allen Bausteinen",
+  "anrede": "Sehr geehrte Damen und Herren",
+  "text": [
+    "Dieser Brief zeigt, welche Bausteine die Vorlage kennt. Text mit **fetten Stellen** ist möglich.",
+    "",
+    {"titel2": "Kostenaufstellung"},
+    {"tabelle": [["Posten", "Betrag"], ["Kursgebühr", "2040 CHF"], ["Unterkunft", "1100 CHF"], ["Total", "3140 CHF"]], "summenzeile": true},
+    {"liste": ["erster Punkt", "zweiter Punkt"]},
+    "",
+    "Wir danken Ihnen für die Prüfung."
+  ],
+  "gruss": "Freundliche Grüsse",
+  "unterschrift": [["Vorname Nachname", "Funktion"], ["Vorname Nachname", "Funktion"]]
+}
