@@ -10,20 +10,59 @@ OpenHands-Projekts.
 
 ## Voraussetzungen
 
-- Mac mit macOS 13 oder neuer (Apple-Chip oder Intel)
 - Netz der Universität Bern oder VPN
 - ein API-Schlüssel von <https://gpustack.unibe.ch> (Anmeldung mit dem Campus Account)
+- etwa 10 GB freier Speicher (das OpenHands-Image ist rund 6 GB gross)
+
+| System | Braucht | Installieren |
+|---|---|---|
+| macOS 13 oder neuer | nichts weiter | `UniBE-OpenHands-<Version>.dmg` |
+| Windows 10/11 | [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) mit Linux-Containern | `UniBE-OpenHands-<Version>-Setup.exe` |
+| Linux | [Docker Engine](https://docs.docker.com/engine/install/) mit Compose-Plugin, `python3`, `curl` | `install.sh` |
+
+Die Dateien stehen unter [Releases](https://github.com/DHBern/unibe-openhands/releases); `SHA256SUMS`
+nennt ihre Prüfsummen.
 
 ## Installieren
 
-1. Unter [Releases](https://github.com/DHBern/unibe-openhands/releases) die Datei
-   `UniBE-OpenHands-<Version>.dmg` laden und öffnen.
-2. Die App nach «Programme» ziehen und starten. Die App ist nicht bei Apple registriert: Beim ersten
-   Start unter Systemeinstellungen → Datenschutz & Sicherheit «Dennoch öffnen» wählen.
+### macOS
+
+1. Die DMG öffnen und die App nach «Programme» ziehen.
+2. Die App starten. Sie ist nicht bei Apple registriert: beim ersten Start unter
+   Systemeinstellungen → Datenschutz & Sicherheit «Dennoch öffnen» wählen.
 3. Der Einrichtungsassistent fragt nach dem GPUStack-Schlüssel und einem Arbeitsordner und richtet
    den Rest ein.
 
-Jedes Release nennt in `SHA256SUMS` die Prüfsummen der Dateien.
+### Windows
+
+1. Docker Desktop installieren und einmal starten.
+2. `UniBE-OpenHands-<Version>-Setup.exe` ausführen. Der Installer ist nicht signiert: Windows
+   zeigt «Der Computer wurde durch Windows geschützt» – «Weitere Informationen» → «Trotzdem ausführen».
+   Er braucht keine Administratorrechte.
+3. Am Ende öffnet sich die Einrichtung in einem Fenster: Schlüssel eingeben, warten.
+4. Danach: Startmenü → «UniBE OpenHands».
+
+Der Schlüssel liegt verschlüsselt im Benutzerprofil (Windows-Datenschutz, DPAPI). Befehle für die
+Eingabeaufforderung stehen im Startmenü («einrichten», «Diagnose», «stoppen»).
+
+### Linux
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/DHBern/unibe-openhands/main/install.sh
+bash install.sh
+```
+
+Das Skript lädt die Laufzeitdateien des neuesten Releases, prüft die Prüfsumme und richtet ein;
+`sudo` braucht es nicht. Dein Konto muss Docker benutzen dürfen (Gruppe `docker`). Danach:
+
+```bash
+unibe-openhands open      # Oberfläche im Browser
+unibe-openhands doctor    # Diagnose
+unibe-openhands down      # stoppen (up startet wieder)
+```
+
+Der Container läuft unter deiner Benutzer-ID; Gespräche liegen in `~/.openhands-canvas`,
+Einstellungen und Schlüssel (nur für dich lesbar) in `~/.local/share/unibe-openhands`.
 
 ## Skills
 
