@@ -6,7 +6,17 @@
       "version": "2026-12-10",
       "zip": "email-antworten.zip",
       "sha256": "3e9e8b979064948e0415fa39540411c405a24826bee09188b0004b01ea731d3a",
-      "size": 10872
+      "size": 10872,
+      "standard": true
+    },
+    {
+      "name": "skills-verwalten",
+      "description": "Zeigt, installiert, aktualisiert und entfernt Skills für UniBE OpenHands aus dem Katalog der Digital Humanities der Universität Bern. Verwenden, sobald jemand fragt, welche Skills es gibt oder installiert sind, einen Skill installieren, hinzufügen, aktualisieren oder entfernen will, oder etwas verlangt, wofür ein Skill aus dem Katalog passen könnte, der noch fehlt (z. B. Folien oder Briefe im Corporate Design der Uni Bern, E-Mail-Antworten).",
+      "version": "2026-12-12",
+      "zip": "skills-verwalten.zip",
+      "sha256": "24bef39b397bebefd790ec2e7139d92d00b1c4806a2aaa6d33138987c2c91458",
+      "size": 4937,
+      "standard": true
     },
     {
       "name": "unibe-ci",
@@ -14,7 +24,8 @@
       "version": "2026-12-10",
       "zip": "unibe-ci.zip",
       "sha256": "4d401fef209e0ce3d56dbe8bf90ce73f80242adec185f4302a7e431a0d2c63e7",
-      "size": 109997
+      "size": 109997,
+      "standard": true
     },
     {
       "name": "unibe-folien",
@@ -22,7 +33,8 @@
       "version": "2026-12-12",
       "zip": "unibe-folien.zip",
       "sha256": "3ee435d6ca6d22ba2400a10828cca329b3ca61cba44afbf28a4c06bb89c23446",
-      "size": 730152
+      "size": 730152,
+      "standard": true
     }
   ],
   "programs": [

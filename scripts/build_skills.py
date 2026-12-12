@@ -9,6 +9,10 @@ index.json ist der Katalog, den `unibe-openhands skill install` liest:
 Name, Beschreibung, Fassung (Datum, an dem sich das Zip zuletzt geändert hat), Zip, SHA-256.
 Nach jeder Änderung an einem Skill ausführen und Zip + index.json mit committen.
 
+skills/standard.json nennt die Skills, die UniBE OpenHands bei der Einrichtung und bei jedem
+Start von selbst einspielt und nachführt (`"standard": true` im Katalog). Alle anderen
+installiert man einzeln, im Gespräch («installiere den Skill …») oder im Terminal.
+
 Programme (Erweiterungen wie live-notes, `unibe-openhands addon install`) stehen in derselben
 index.json unter `programs`. Ihr Zip wird nicht hier gebaut, sondern im Repo des Programms
 (live-notes: scripts/build_dist.py) und mit einer Beschreibung addons/<name>.json hierher gelegt:
@@ -60,6 +64,7 @@ def pack(d: Path) -> Path:
 
 def main() -> None:
     entries, old = [], previous()
+    standard = set(json.loads((SKILLS / "standard.json").read_text()))
     for d in sorted(p for p in SKILLS.iterdir() if (p / "SKILL.md").is_file()):
         fm = frontmatter(d / "SKILL.md")
         if fm.get("name") != d.name:
@@ -74,8 +79,12 @@ def main() -> None:
             "zip": z.name,
             "sha256": digest,
             "size": z.stat().st_size,
+            "standard": d.name in standard,
         })
         print(f"{z.relative_to(ROOT)}  {entries[-1]['sha256'][:12]}  {entries[-1]['size']} B")
+    unknown = standard - {e["name"] for e in entries}
+    if unknown:
+        raise SystemExit(f"skills/standard.json nennt Skills, die es nicht gibt: {sorted(unknown)}")
     programs = []
     for meta in sorted(ADDONS.glob("*.json")) if ADDONS.is_dir() else []:
         m = json.loads(meta.read_text())
@@ -113,7 +122,8 @@ def render(entries: list[dict]) -> None:
     """Tabelle in README.md zwischen <!-- skills:start --> und <!-- skills:end --> setzen."""
     rows = "\n".join(
         f'| **{e["name"]}**<br>Stand {e["version"]} | {cell(e["description"])} | '
-        f'`unibe-openhands skill install {e["name"]}`<br>[{e["zip"]}](skills/{e["zip"]}) ({e["size"] // 1024} KB) |'
+        f'{"von selbst dabei" if e.get("standard") else "im Gespräch: «Installiere den Skill " + e["name"] + "»"}'
+        f'<br>[{e["zip"]}](skills/{e["zip"]}) ({e["size"] // 1024} KB) |'
         for e in entries)
     page = ROOT / "README.md"
     page.write_text(block(page.read_text(), "skills",
