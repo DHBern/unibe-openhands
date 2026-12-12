@@ -1,0 +1,51 @@
+{
+  "thema": "Digitale Editionen an der Universität Bern",
+  "autor": "Vorname Name",
+  "folien": [
+    {"typ": "start"},
+    {
+      "typ": "titel",
+      "titel": "Digitale Editionen",
+      "untertitel": "Stand und nächste Schritte",
+      "person": "Vorname Name, Digital Humanities",
+      "datum_ort": "Bern, 12.12.2026"
+    },
+    {
+      "typ": "inhalt",
+      "titel": "Inhalt",
+      "untertitel": "Vier Punkte",
+      "punkte": ["1. Ausgangslage", "2. Vorgehen"],
+      "punkte_rechts": ["3. Ergebnisse", "4. Ausblick"]
+    },
+    {
+      "typ": "text",
+      "titel": "Ausgangslage",
+      "untertitel": "Was wir vorgefunden haben",
+      "abschnitt": "1. Ausgangslage",
+      "punkte": [
+        "Drei Editionen in drei Formaten",
+        ["TEI-XML, Word, PDF"],
+        "Keine gemeinsame Suche",
+        "**Ziel:** ein Zugang für alle Bestände"
+      ],
+      "notizen": "Hier kurz die Vorgeschichte erzählen."
+    },
+    {
+      "typ": "aussagen",
+      "titel": "Vorgehen",
+      "untertitel": "Zwei Wege im Vergleich",
+      "abschnitt": "2. Vorgehen",
+      "aussage": "Alles neu erfassen",
+      "text": "Einheitlich, aber teuer: rund zwei Jahre Arbeit für die bestehenden Bände.",
+      "aussage_rechts": "Bestehendes verbinden",
+      "text_rechts": "Schneller am Ziel: Die Formate bleiben, eine gemeinsame Schicht macht sie durchsuchbar."
+    },
+    {
+      "typ": "schluss",
+      "titel": "Vielen Dank",
+      "untertitel": "für Ihre Aufmerksamkeit",
+      "person": "Vorname Name, Digital Humanities",
+      "datum_ort": "Bern, 12.12.2026"
+    }
+  ]
+}
