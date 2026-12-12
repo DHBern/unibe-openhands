@@ -27,11 +27,19 @@ nennt ihre Prüfsummen.
 
 ### macOS
 
-1. Die DMG öffnen und die App nach «Programme» ziehen.
-2. Die App starten. Sie ist nicht bei Apple registriert: beim ersten Start unter
-   Systemeinstellungen → Datenschutz & Sicherheit «Dennoch öffnen» wählen.
-3. Der Einrichtungsassistent fragt nach dem GPUStack-Schlüssel und einem Arbeitsordner und richtet
+1. Die DMG öffnen und die App «UniBE OpenHands» auf «Programme» ziehen.
+2. Im Ordner «Programme» doppelt auf die App klicken. macOS meldet: «„UniBE OpenHands.app“ nicht
+   geöffnet – Apple konnte nicht überprüfen, ob … frei von Schadsoftware ist». Das ist zu erwarten:
+   Die App ist nicht bei Apple registriert. Auf **«Fertig»** klicken, nicht auf «In den Papierkorb legen».
+3. Apple-Menü → **Systemeinstellungen → Datenschutz & Sicherheit** öffnen und ganz nach unten
+   scrollen. Dort steht «„UniBE OpenHands.app“ wurde blockiert»: auf **«Dennoch öffnen»** klicken und
+   mit Passwort oder Touch ID bestätigen; im nächsten Fenster noch einmal «Dennoch öffnen».
+   Das ist nur beim ersten Start nötig.
+4. Der Einrichtungsassistent fragt nach dem GPUStack-Schlüssel und einem Arbeitsordner und richtet
    den Rest ein.
+
+Auf macOS 13 und 14 geht Schritt 2–3 kürzer: Rechtsklick auf die App → «Öffnen» → «Öffnen».
+Wer das Terminal vorzieht: `xattr -dr com.apple.quarantine "/Applications/UniBE OpenHands.app"`.
 
 ### Windows
 
