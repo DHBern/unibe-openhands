@@ -11,6 +11,8 @@ Skript füllt nur deren Platzhalter. python-pptx liegt in ../vendor bei.
 from __future__ import annotations
 
 import json
+import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -73,14 +75,23 @@ def remove(shape) -> None:
     shape._element.getparent().remove(shape._element)
 
 
+INLINE = re.compile(r"\*\*(.+?)\*\*|(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])")
+
+
 def set_runs(paragraph, text: str) -> None:
-    """Text setzen; **fett** wird zu fetten Abschnitten."""
-    for i, part in enumerate(str(text).split("**")):
-        if part:
-            run = paragraph.add_run()
-            run.text = part
-            if i % 2:
-                run.font.bold = True
+    """Text setzen; **fett** wird fett, *kursiv* kursiv (Markdown-Zeichen erscheinen nie im Text)."""
+    text, pos = str(text), 0
+    for m in INLINE.finditer(text):
+        if m.start() > pos:
+            paragraph.add_run().text = text[pos:m.start()]
+        run = paragraph.add_run()
+        if m.group(1) is not None:
+            run.text, run.font.bold = m.group(1), True
+        else:
+            run.text, run.font.italic = m.group(2), True
+        pos = m.end()
+    if pos < len(text):
+        paragraph.add_run().text = text[pos:]
 
 
 def flatten(items, level: int = 0):
@@ -175,7 +186,10 @@ def build(spec: dict, base: Path) -> Presentation:
                 add_picture(slide, ph, path, bool(data.get("bild_fuellen", typ in ("titel_bild", "schluss"))))
                 continue
             if typ == "text" and field == "punkte" and not data.get("punkte_rechts"):
-                ph.width = FULL_WIDTH
+                # alle vier Werte setzen: nur ph.width schreibt <a:ext cx=… cy="0"/> ohne Position,
+                # die Box fällt dann auf Höhe 0 zusammen
+                left, top, height = ph.left, ph.top, ph.height
+                ph.left, ph.top, ph.width, ph.height = left, top, FULL_WIDTH, height
             count = fill_text(ph, value, spaced=typ == "inhalt")
             limit = ONE_LINE.get(field)
             if limit and isinstance(value, str):
@@ -217,6 +231,13 @@ def main() -> None:
     print(f"{out} – {len(prs.slides)} Folien")
     for line in warnings:
         print("Achtung,", line)
+    # Prüfung der gespeicherten Datei (Geometrie, Markdown-Reste, Vorlagentext, Sprache der Notizen)
+    check = subprocess.run([sys.executable, "-I", str(HERE / "check_pptx.py"), str(out)], capture_output=True, text=True)
+    if check.returncode:
+        for line in check.stdout.splitlines():
+            print("Achtung, Prüfung:", line)
+    else:
+        print("Prüfung: OK")
 
 
 if __name__ == "__main__":

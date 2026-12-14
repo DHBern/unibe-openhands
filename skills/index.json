@@ -30,10 +30,10 @@
     {
       "name": "unibe-folien",
       "description": "Erstellt PowerPoint-Präsentationen (.pptx) im Corporate Design der Universität Bern – aus der offiziellen UniBE-Folienvorlage mit Logo, Arial, UniBE-Rot und den vorgegebenen Folientypen (Titel, Inhaltsverzeichnis, Text, zwei Spalten, Text mit Bild, Grafik, Schluss). Verwenden, sobald Folien, eine Präsentation, ein Vortrag, ein Foliensatz, Slides oder ein Deck für die Universität Bern, ein Institut, eine Lehrveranstaltung oder die Digital Humanities entstehen sollen, oder wenn nach \"UniBE-Folien\", \"PowerPoint-Vorlage der Uni Bern\" oder \"Folien im Corporate Design\" gefragt wird.",
-      "version": "2026-12-12",
+      "version": "2026-12-14",
       "zip": "unibe-folien.zip",
-      "sha256": "3ee435d6ca6d22ba2400a10828cca329b3ca61cba44afbf28a4c06bb89c23446",
-      "size": 730152,
+      "sha256": "5e2cba36e70afa69b649a5200b82937c83993c08be0c0258e135d7a41b05fef1",
+      "size": 733192,
       "standard": true
     }
   ],

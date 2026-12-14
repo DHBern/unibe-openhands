@@ -30,7 +30,10 @@ Pfade (im Container):
    ```
 
 5. Das Skript meldet `Achtung, Folie N: …`, wenn ein Titel zu lang ist oder eine Folie zu voll
-   wird. Kürze dann den Text oder teile die Folie und starte neu, bis keine Meldung mehr kommt.
+   wird, und prüft danach die gespeicherte Datei (`Achtung, Prüfung: …` oder `Prüfung: OK`).
+   Behebe jede Meldung im JSON (kürzen, Folie teilen, Notizen übersetzen) und starte neu, bis
+   `Prüfung: OK` kommt. Erst dann ist die Präsentation fertig; bleibt nach zwei Runden etwas
+   übrig, sag es der Person, statt es zu übergehen.
 6. Sag der Person, wo die Datei liegt. Sie öffnet sie in PowerPoint; dort lassen sich Folien
    wie gewohnt ändern, die Layouts der Vorlage stehen unter «Layout» bereit.
 
@@ -55,12 +58,15 @@ Pfade (im Container):
 | `bild_gross` | wie `bild`, mehr Höhe, ohne Abschnittszeile | `titel`, `untertitel`, `bild` |
 | `schluss` | Schlussfolie | `titel`, `untertitel`, `person`, `datum_ort`, optional `bild` |
 
-Für jede Folie ausserdem möglich: `notizen` (Sprechnotizen).
+Für jede Folie ausserdem möglich: `notizen` (Sprechnotizen). Notizen stehen in der **Sprache der
+Folien**, ausser die Person verlangt ausdrücklich etwas anderes – auch wenn ein älteres JSON oder
+eine Vorlage im Workspace deutsche Notizen enthält. Zitierte Werktitel bleiben in ihrer Sprache.
 
 - `titel` ist die rote Zeile (Titel A), `untertitel` die schwarze darunter (Titel B). Beide je
   **eine Zeile**, höchstens etwa 44 Zeichen; nur auf der Titelfolie ohne Bild sind zwei Zeilen erlaubt.
 - `punkte`: Liste von Zeilen. Eine verschachtelte Liste ist die nächste Ebene (höchstens drei
-  Ebenen): `["Punkt", ["Unterpunkt", ["dritte Ebene"]], "Punkt"]`. `**fett**` ist erlaubt.
+  Ebenen): `["Punkt", ["Unterpunkt", ["dritte Ebene"]], "Punkt"]`. `**fett**` und `*kursiv*` sind
+  erlaubt (z. B. für Werktitel); andere Markdown-Zeichen nicht.
   Höchstens etwa sieben Zeilen je Folie.
 - `bild`: Pfad zu PNG oder JPEG, relativ zur JSON-Datei oder absolut. Das Bild bleibt ganz
   sichtbar und unverzerrt; mit `"bild_fuellen": true` füllt es die Fläche und wird beschnitten
