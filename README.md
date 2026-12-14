@@ -1,6 +1,6 @@
 # UniBE OpenHands
 
-[OpenHands](https://github.com/OpenHands/OpenHands) als Mac-App für Angehörige der Universität Bern.
+[OpenHands](https://github.com/OpenHands/OpenHands) für macOS, Windows und Linux, für Angehörige der Universität Bern.
 Die Sprachmodelle laufen auf GPUStack der Universität (`gpustack.unibe.ch`); es verlässt nichts das
 Netz der Universität. Dieses Repository enthält die **Releases** der App sowie die **Skills** und
 **Erweiterungen**, die sich nachladen lassen. Der Quellcode der App liegt nicht hier.
@@ -43,15 +43,28 @@ Wer das Terminal vorzieht: `xattr -dr com.apple.quarantine "/Applications/UniBE 
 
 ### Windows
 
-1. Docker Desktop installieren und einmal starten.
-2. `UniBE-OpenHands-<Version>-Setup.exe` ausführen. Der Installer ist nicht signiert: Windows
+1. **Zuerst** [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/)
+   installieren und starten. Warten, bis Docker Desktop «Engine running» zeigt, und es laufen lassen.
+   Die Einrichtung prüft Docker als Erstes und bricht ab, wenn es fehlt oder noch nicht bereit ist.
+2. Mit dem Netz der Universität oder dem VPN verbinden und den GPUStack-Schlüssel bereithalten.
+3. `UniBE-OpenHands-<Version>-Setup.exe` ausführen. Der Installer ist nicht signiert: Windows
    zeigt «Der Computer wurde durch Windows geschützt» – «Weitere Informationen» → «Trotzdem ausführen».
    Er braucht keine Administratorrechte.
-3. Am Ende öffnet sich die Einrichtung in einem Fenster: Schlüssel eingeben, warten.
-4. Danach: Startmenü → «UniBE OpenHands».
+4. Am Ende öffnet sich die Einrichtung in einem PowerShell-Fenster. Den Schlüssel erst einfügen, wenn
+   dort `Schlüssel (Eingabe unsichtbar)` steht (Rechtsklick oder Ctrl+V, dann Enter). Beim Einfügen
+   erscheint nichts; das ist so gewollt.
+5. Danach: Startmenü → «UniBE OpenHands».
 
-Der Schlüssel liegt verschlüsselt im Benutzerprofil (Windows-Datenschutz, DPAPI). Befehle für die
-Eingabeaufforderung stehen im Startmenü («einrichten», «Diagnose», «stoppen»).
+**Wenn die Einrichtung abbricht** (eine Zeile mit ✗, etwa `Docker fehlt` oder
+`Docker antwortet nicht`): dort nichts eingeben, vor allem nicht den Schlüssel. Den genannten Punkt
+beheben und im Startmenü «UniBE OpenHands einrichten» neu starten. Ab 0.10.4 wartet das Fenster
+dann auf Enter und schliesst sich. Bis 0.10.3 blieb eine PowerShell-Eingabe `PS C:\…>` offen: ein dort
+eingefügter Schlüssel läuft als Befehl, steht im Klartext da und bleibt im PowerShell-Verlauf. Ist
+das passiert, den Schlüssel auf [gpustack.unibe.ch](https://gpustack.unibe.ch) unter «API Keys»
+löschen und einen neuen erzeugen.
+
+Der Schlüssel liegt verschlüsselt im Benutzerprofil (Windows-Datenschutz, DPAPI). Im Startmenü
+stehen ausserdem «UniBE OpenHands einrichten», «… Diagnose» und «… stoppen».
 
 ### Linux
 
