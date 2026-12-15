@@ -21,10 +21,10 @@
     {
       "name": "unibe-ci",
       "description": "Erstellt Word-Dokumente (.docx) im Corporate Design der Universität Bern – Briefe und Berichte mit UniBE-Logo, Absender- und Empfängerblock, UB-Formatvorlagen (Arial 10 pt) und Fusszeile. Verwenden, sobald ein Brief, Antrag, Bericht, Gesuch, eine Stellungnahme oder ein anderes Word-Dokument für die Universität Bern, ein Institut, das Walter Benjamin Kolleg oder die Digital Humanities entstehen soll, oder wenn nach \"UniBE-Vorlage\", \"CI der Uni Bern\" oder \"Corporate Design\" gefragt wird. Liefert auch Farben und Logos für andere Formate.",
-      "version": "2026-12-10",
+      "version": "2026-12-15",
       "zip": "unibe-ci.zip",
-      "sha256": "4d401fef209e0ce3d56dbe8bf90ce73f80242adec185f4302a7e431a0d2c63e7",
-      "size": 109997,
+      "sha256": "74975ba67af8ad1fa078d9f703570382aa8a4001805c969cabd5f914454c5452",
+      "size": 110114,
       "standard": true
     },
     {

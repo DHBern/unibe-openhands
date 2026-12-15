@@ -76,7 +76,11 @@ Blöcke in `text`:
 
 ## Andere Formate (HTML, Grafiken, Folien)
 
-Für Webseiten, Diagramme oder Präsentationen gibt es hier keine Vorlage. Halte dich dann an:
+**Präsentationen (.pptx)** macht der Skill **unibe-folien**: offizielle UniBE-Folienvorlage, Skript und
+eingebaute Prüfung der fertigen Datei. Baue Folien nicht selbst mit python-pptx nach; fehlt unibe-folien,
+installiere ihn (Skill «skills-verwalten») oder sag es der Person.
+
+Für Webseiten und Diagramme gibt es hier keine Vorlage. Halte dich dann an:
 
 - Schwarz `#000000` für Text, Weiss als Fläche, Rot nur als Akzent.
 - UniBE-Rot aus dem Logo: `#FF0033` (aus der Logo-Datei gemessen, nicht aus einem
